@@ -25842,17 +25842,15 @@
                       })),
                       e.forEach(function (e, s) {
                         var l = e.length === n.globals.dataPoints,
-                          c = t.graphics
-                            .group()
-                            .attr({
-                              class: "apexcharts-series",
-                              "data:longestSeries": l,
-                              seriesName: v.escapeString(
-                                n.globals.seriesNames[s]
-                              ),
-                              rel: s + 1,
-                              "data:realIndex": s,
-                            });
+                          c = t.graphics.group().attr({
+                            class: "apexcharts-series",
+                            "data:longestSeries": l,
+                            seriesName: v.escapeString(
+                              n.globals.seriesNames[s]
+                            ),
+                            rel: s + 1,
+                            "data:realIndex": s,
+                          });
                         (t.dataRadiusOfPercent[s] = []),
                           (t.dataRadius[s] = []),
                           (t.angleArr[s] = []),
@@ -31636,15 +31634,13 @@
               })),
               n.extend(n.Defs, {
                 pattern: function (e, t, o) {
-                  return this.put(new n.Pattern())
-                    .update(o)
-                    .attr({
-                      x: 0,
-                      y: 0,
-                      width: e,
-                      height: t,
-                      patternUnits: "userSpaceOnUse",
-                    });
+                  return this.put(new n.Pattern()).update(o).attr({
+                    x: 0,
+                    y: 0,
+                    width: e,
+                    height: t,
+                    patternUnits: "userSpaceOnUse",
+                  });
                 },
               }),
               (n.Shape = n.invent({
@@ -103325,7 +103321,7 @@
         ],
         co = (e) => {
           const [n, o] = t.useState([]),
-            a = "http://localhost:3000",
+            a = "https://chat.cavedevelopers.in",
             [i, s] = t.useState({
               loading: !1,
               snack: !1,
@@ -189778,7 +189774,7 @@
             }, []);
           (0, t.useEffect)(() => {
             if (!o || !r) return;
-            const e = S0("http://localhost:3000", {
+            const e = S0("https://chat.cavedevelopers.in", {
               query: { token: r },
               reconnection: !0,
               reconnectionAttempts: 5,
@@ -252174,9 +252170,15 @@
             const e = await new Promise((e) => {
               const t = localStorage.getItem("wacrm_user");
               io()
-                .get("".concat("http://localhost:3000", "/api/user/get_me"), {
-                  headers: { Authorization: "Bearer " + t },
-                })
+                .get(
+                  "".concat(
+                    "https://chat.cavedevelopers.in",
+                    "/api/user/get_me"
+                  ),
+                  {
+                    headers: { Authorization: "Bearer " + t },
+                  }
+                )
                 .then((t) => {
                   var n, o;
                   null !== (n = t.data) &&
@@ -261294,7 +261296,7 @@
                                   const e = await io().get(
                                     ""
                                       .concat(
-                                        "http://localhost:3000",
+                                        "https://chat.cavedevelopers.in",
                                         "/api/user/modify_password?pass="
                                       )
                                       .concat(d.pass),
@@ -261420,7 +261422,7 @@
                                   const e = await io().get(
                                     ""
                                       .concat(
-                                        "http://localhost:3000",
+                                        "https://chat.cavedevelopers.in",
                                         "/api/admin/modify_password?pass="
                                       )
                                       .concat(d.pass),
@@ -263538,7 +263540,7 @@
                   const t = await io().get(
                     ""
                       .concat(
-                        "http://localhost:3000",
+                        "https://chat.cavedevelopers.in",
                         "/api/web/get-one-translation?code="
                       )
                       .concat(e)
@@ -263559,7 +263561,7 @@
               : io()
                   .get(
                     "".concat(
-                      "http://localhost:3000",
+                      "https://chat.cavedevelopers.in",
                       "/api/web/get-all-translation-name"
                     )
                   )
@@ -264111,13 +264113,11 @@
             console.error("Error during service worker registration:", e);
           });
       }
-      a
-        .createRoot(document.getElementById("root"))
-        .render(
-          (0, j.jsx)(zr, {
-            children: (0, j.jsx)("div", { children: (0, j.jsx)(Cme, {}) }),
-          })
-        ),
+      a.createRoot(document.getElementById("root")).render(
+        (0, j.jsx)(zr, {
+          children: (0, j.jsx)("div", { children: (0, j.jsx)(Cme, {}) }),
+        })
+      ),
         (function (e) {
           if ("serviceWorker" in navigator) {
             if (

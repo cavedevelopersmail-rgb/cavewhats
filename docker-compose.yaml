@@ -1,0 +1,57 @@
+services:
+  xkwo4w4k8oko00cooo0s4k48-094703230070:
+    image: "xkwo4w4k8oko00cooo0s4k48:e00801a0b8ba22a31d6a1187468ff47298a055ef"
+    container_name: xkwo4w4k8oko00cooo0s4k48-094703230070
+    restart: unless-stopped
+    expose:
+      - "3000"
+    networks:
+      coolify:
+        aliases:
+          - xkwo4w4k8oko00cooo0s4k48-094703230070
+    mem_limit: "0"
+    memswap_limit: "0"
+    mem_swappiness: 60
+    mem_reservation: "0"
+    cpus: 0.0
+    cpu_shares: 1024
+    env_file:
+      - .env
+    labels:
+      - traefik.enable=true
+      - traefik.http.middlewares.gzip.compress=true
+      - traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https
+      - traefik.http.routers.http-0-xkwo4w4k8oko00cooo0s4k48.entryPoints=http
+      - traefik.http.routers.http-0-xkwo4w4k8oko00cooo0s4k48.middlewares=redirect-to-https
+      - "traefik.http.routers.http-0-xkwo4w4k8oko00cooo0s4k48.rule=Host(`wachat.rivetglobal.net`) && PathPrefix(`/`)"
+      - traefik.http.routers.http-0-xkwo4w4k8oko00cooo0s4k48.service=http-0-xkwo4w4k8oko00cooo0s4k48
+      - traefik.http.routers.https-0-xkwo4w4k8oko00cooo0s4k48.entryPoints=https
+      - traefik.http.routers.https-0-xkwo4w4k8oko00cooo0s4k48.middlewares=gzip
+      - "traefik.http.routers.https-0-xkwo4w4k8oko00cooo0s4k48.rule=Host(`wachat.rivetglobal.net`) && PathPrefix(`/`)"
+      - traefik.http.routers.https-0-xkwo4w4k8oko00cooo0s4k48.service=https-0-xkwo4w4k8oko00cooo0s4k48
+      - traefik.http.routers.https-0-xkwo4w4k8oko00cooo0s4k48.tls.certresolver=letsencrypt
+      - traefik.http.routers.https-0-xkwo4w4k8oko00cooo0s4k48.tls=true
+      - traefik.http.services.http-0-xkwo4w4k8oko00cooo0s4k48.loadbalancer.server.port=3000
+      - traefik.http.services.https-0-xkwo4w4k8oko00cooo0s4k48.loadbalancer.server.port=3000
+      - "caddy_0.encode=zstd gzip"
+      - "caddy_0.handle_path.0_reverse_proxy={{upstreams 3000}}"
+      - "caddy_0.handle_path=/*"
+      - caddy_0.header=-Server
+      - "caddy_0.try_files={path} /index.html /index.php"
+      - "caddy_0=http://localhost:3000"
+      - caddy_ingress_network=coolify
+      - coolify.managed=true
+      - coolify.version=4.0.0-beta.444
+      - coolify.applicationId=3
+      - coolify.type=application
+      - coolify.name=xkwo4w4k8oko00cooo0s4k48
+      - coolify.resourceName=cavedevelopersmail-rgbwarevitglobalmain-xkwo4w4k8oko00cooo0s4k48
+      - coolify.projectName=wawhatsapp
+      - coolify.serviceName=cavedevelopersmail-rgbwarevitglobalmain-xkwo4w4k8oko00cooo0s4k48
+      - coolify.environmentName=production
+      - coolify.pullRequestId=0
+networks:
+  coolify:
+    external: true
+    name: coolify
+    attachable: true
